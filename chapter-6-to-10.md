@@ -10,3 +10,11 @@ ICostObject  iCostInfo = CostObjectFactory.getLocalInstance(ctx);
 CostObjectInfo coi =  iCostInfo.getCostObjectInfo(pk);
 
 ```
+# 7.如何通过实体对象的id获取实体对象
+
+```Java
+// 通过应收单的id号，获取应收单表体实体
+String entityID ="dsfarlewkrjewrojafad";
+IObjectPK opk = new ObjectUuidPK(entityID);
+OtherBillentryInfo obi = OtherBillentryFactory.getRemoteInstance().getOtherBillentryInfo(opk);
+```
