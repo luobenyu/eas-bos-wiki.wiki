@@ -16,5 +16,6 @@ CostObjectInfo coi =  iCostInfo.getCostObjectInfo(pk);
 // 通过应收单的id号，获取应收单表体实体
 String entityID ="dsfarlewkrjewrojafad";
 IObjectPK opk = new ObjectUuidPK(entityID);
-OtherBillentryInfo obi = OtherBillentryFactory.getRemoteInstance().getOtherBillentryInfo(opk);
+OtherBillentryInfo obi = OtherBillentryFactory.
+    getRemoteInstance().getOtherBillentryInfo(opk);
 ```
