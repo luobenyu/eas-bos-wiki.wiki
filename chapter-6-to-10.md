@@ -4,7 +4,7 @@
 
 ```Java
 // ctx 是前台还是后台的 Context 对象待考
-// ctx = SysContext.getSysContext();
+// SysContext ctx = SysContext.getSysContext();
 I*Info i*Info = *Factory.getLocalInstance(ctx);
 *Info info = i*Info.get*Info(pk);
 // 以下示例，通过IObjectPK获取成本对象实体：CostObjectInfo
