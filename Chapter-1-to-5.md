@@ -1,9 +1,9 @@
 # 1.二次开发后，EAS 的运行机制
 ## BOS视图目录说明：
 
-- MMEAS：EAS解决方案目录
-- metadata：二次开发元数据存放目录
-- basemetas：标准产品元数据存放目录
+  - MMEAS：EAS解决方案目录
+  - metadata：二次开发元数据存放目录
+  - basemetas：标准产品元数据存放目录
 
 在BOS开发平台中，当在basemetas目录下双击某一个元数据文件时，BOS会自动帮我们生成该元数据的一份拷贝到metadata目录下，二次开发如果需要修改元数据，就到metadata目录下修改。 EAS在运行时，会优先加载metadata目录下的元数据。（注：若删除metadata目录下修改过的元数据，EAS会自动加载basemetas目录下标准产品的元数据，因此在开发过程中，如果metadata目录下的元数据文件改乱了，可大胆将其删除）。
 
