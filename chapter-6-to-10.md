@@ -125,8 +125,7 @@ public class CustomBTPFunctionDemo implements IFormulaFunctions
      * @return 公式结果
      * @throws KScriptException
      */
-    public Object evalFunction(String func, List paramList) throws 
-KScriptException
+    public Object evalFunction(String func, List paramList) throws KScriptException
     {
         // 判断用户是选了哪个公式
         if(func != null && func.equals("helloLiuXun"))
