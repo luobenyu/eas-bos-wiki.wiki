@@ -4,7 +4,7 @@
 
 ```Java
 // 此处在后台调用上下文对象 ctx
-// SysContext ctx = SysContext.getSysContext();
+// com.kingdee.bos.Context ctx = SysContext.getSysContext();
 IXxxInfo iXxxInfo = XxxFactory.getLocalInstance(ctx);
 XxxInfo info = iXxxInfo.getXxxInfo(pk);
 // 以下示例，通过IObjectPK获取成本对象实体：CostObjectInfo
