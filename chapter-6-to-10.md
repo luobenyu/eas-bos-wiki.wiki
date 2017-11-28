@@ -32,11 +32,119 @@ OtherBillentryInfo obi = OtherBillentryFactory
 1.在BOS自定义一个类，实现`com.kingdee.bos.service.formula.api.IFormulaFunctions`接口。该类必须位于`com.kingdee.bos.service.formula.api`包下面，因为要引用此包里的非公共类。类的定义参考如下：
 
 ```Java
-// 通过应收单的id号，获取应收单表体实体
-String entityID = "dsfarlewkrjewrojafad";
-IObjectPK opk = new ObjectUuidPK(entityID);
-OtherBillentryInfo obi = OtherBillentryFactory
-    .getRemoteInstance()
-    .getOtherBillentryInfo(opk);
+package com.kingdee.bos.service.formula.api;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Vector;
+import com.kingdee.bos.kscript.KScriptException;
+/**
+ * BOTP自定义公式demo
+ * @author Yang Yihao. Just call me House.
+ * @date since 2007-9-6
+ * @Email: dejavu.house@gmail.com
+ */
+public class CustomBTPFunctionDemo implements IFormulaFunctions
+{
+    //用于存放公式的变量
+    private static Vector funcInfos;
+    
+    static
+    {
+        // 加载类时定义自定义公式
+        funcInfos = new Vector();
+        // FuncInfo()的第一个参数是公式名，第二个参数是公式所在的分类（可随便取名），第三个参数是公式的描述信息（在BOTP公式平台显示）
+        funcInfos.add(new FuncInfo("helloLiuXun", "HelloWorld", "Wish the 
+Telecom project would complete soon.")); 
+    }    
+    /**
+     * 运行时BOTP公式平台加载自定义公式时，就是从该返回值里取公式的名称的
+     * @author Yang Yihao. Just call me House.
+     * @date since 2007-9-6
+     * @Email: dejavu.house@gmail.com
+     * @return 所有自定义公式的名称
+     */
+    public String[] getAllFuncNames()
+    {
+        String as[] = new String[funcInfos.size()];
+        for(int i = 0; i < funcInfos.size(); i++)
+            as[i] = ((FuncInfo)funcInfos.get(i)).funcName;
+        return as;
+    }
+    /**
+     * 运行时BOTP公式平台加载自定义公式时，就是从该返回值里取公式的分类的（看运
+行时的界面就很好理解）
+     * @author Yang Yihao. Just call me House.
+     * @date since 2007-9-6
+     * @Email: dejavu.house@gmail.com
+     * @param s
+     * @return
+     */
+    public String getFuncCategory(String s)
+    {
+        if(s == null)
+            return null;
+        for(int i = 0; i < funcInfos.size(); i++)
+            if(s.equals(((FuncInfo)funcInfos.get(i)).funcName))
+                return ((FuncInfo)funcInfos.get(i)).funcCategory;
+        return null;
+    }
+    /**
+     * 获取公式的描述
+     * @author Yang Yihao. Just call me House.
+     * @date since 2007-9-6
+     * @Email: dejavu.house@gmail.com
+     * @param s
+     * @return
+     */
+    public String getFuncDesc(String s)    {
+        if(s == null)
+            return null;
+        for(int i = 0; i < funcInfos.size(); i++)
+            if(s.equals(((FuncInfo)funcInfos.get(i)).funcName))
+                return ((FuncInfo)funcInfos.get(i)).funcDesc;
+        return null;
+    }
+    public boolean existFunction(String s)
+    {
+        if(s == null)
+            return false;
+        for(int i = 0; i < funcInfos.size(); i++)
+            if(s.equals(((FuncInfo)funcInfos.get(i)).funcName))
+                return true;
+        return false;
+    }
+    /**
+     * 运行公式时调用此方法，公式的具体逻辑就写在这里
+     * @author Yang Yihao. Just call me House.
+     * @date since 2007-9-6
+     * @Email: dejavu.house@gmail.com
+     * @param func 公式名称
+     * @param paramList 公式的参数
+     * @return 公式结果
+     * @throws KScriptException
+     */
+    public Object evalFunction(String func, List paramList) throws 
+KScriptException
+    {
+        // 判断用户是选了哪个公式
+        if(func != null && func.equals("helloLiuXun"))
+        {
+            // 这里可以写满足各式各样需求的代码
+            if(paramList != null && paramList.size() > 0)
+            {
+                StringBuffer sb = new StringBuffer(10);
+                for(Iterator iter = paramList.iterator(); iter.hasNext();)
+                {
+                    sb.append(iter.next()).append(",");
+                }
+                return sb.toString();           
+ }
+            else
+                return "Congratulations";
+        }
+        return "TheEnd";
+    }
+}
+
 ```
 
