@@ -5,8 +5,8 @@
 ```Java
 // ctx 是后台的 Context 对象
 // SysContext ctx = SysContext.getSysContext();
-I*Info i*Info = *Factory.getLocalInstance(ctx);
-*Info info = i*Info.get*Info(pk);
+IXxxInfo iXxxInfo = XxxFactory.getLocalInstance(ctx);
+XxxInfo info = iXxxInfo.getXxxInfo(pk);
 // 以下示例，通过IObjectPK获取成本对象实体：CostObjectInfo
 ICostObject  iCostInfo = CostObjectFactory.getLocalInstance(ctx);
 CostObjectInfo coi = iCostInfo.getCostObjectInfo(pk);
