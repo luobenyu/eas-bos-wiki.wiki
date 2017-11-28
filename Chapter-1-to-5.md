@@ -80,15 +80,23 @@
 &emsp;&emsp;当需要对F7控件所打开视图中的内容进行过滤时，可对F7控件设置过滤条件，使用方法如下:
 
 ```Java
-    EntityViewInfo evi = new EntityViewInfo(); // 创建实体视图
-    FilterInfo f = new FilterInfo(); // 创建过滤对象
-    FilterItemInfo filter1 = new FilterItemInfo("number", "SHFL001", CompareType.GREATER); // 创建第一个过滤条件，第一个参数:所查询的实体的属性，第二个参数:属性的目标值，第三个参数：比较符
-    FilterItemInfo filter2=  new FilterItemInfo("age", "20", CompareType.GREATER); // 创建第二个过滤条件
-    f.getFilterItems().add(filter1); // 将过滤条件添加到过滤对象中
+    // 创建实体视图
+    EntityViewInfo evi = new EntityViewInfo(); 
+    // 创建过滤对象
+    FilterInfo f = new FilterInfo(); 
+    // 创建第一个过滤条件，第一个参数:所查询的实体的属性，第二个参数:属性的目标值，第三个参数：比较符
+    FilterItemInfo filter1 = new FilterItemInfo("number", "SHFL001", CompareType.GREATER); 
+    // 创建第二个过滤条件
+    FilterItemInfo filter2=  new FilterItemInfo("age", "20", CompareType.GREATER); 
+    // 将过滤条件添加到过滤对象中
+    f.getFilterItems().add(filter1); 
     f.getFilterItems().add(filter2);
-    f.setMaskString("#0 or #1"); // 设置两个过滤条件之间的关系
-    evi.setFilter(f); // 设置实体视图的过滤器
-    f7.setEntityViewInfo(evi); // 将实体视图绑定到F7控件
-    f7 .getQueryAgent().resetRuntimeEntityView();
+    // 设置两个过滤条件之间的关系
+    f.setMaskString("#0 or #1"); 
+    // 设置实体视图的过滤器
+    evi.setFilter(f); 
+    // 将实体视图绑定到F7控件
+    f7.setEntityViewInfo(evi); 
+    f7.getQueryAgent().resetRuntimeEntityView();
 ```
 
