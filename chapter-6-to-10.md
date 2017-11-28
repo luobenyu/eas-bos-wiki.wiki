@@ -32,7 +32,7 @@ _注意：只适用于EASBOS530或以上版本_
 
 ## &emsp;原理 （业务人员只需重点关注步骤3、4、5）
 
--在BOS自定义一个类，实现`com.kingdee.bos.service.formula.api.IFormulaFunctions`接口。该类必须位于`com.kingdee.bos.service.formula.api`包下面，因为要引用此包里的非公共类。类的定义参考如下：
+1. 1.在BOS自定义一个类，实现`com.kingdee.bos.service.formula.api.IFormulaFunctions`接口。该类必须位于`com.kingdee.bos.service.formula.api`包下面，因为要引用此包里的非公共类。类的定义参考如下：
 
 ```Java
 package com.kingdee.bos.service.formula.api;
@@ -151,4 +151,4 @@ public class CustomBTPFunctionDemo implements IFormulaFunctions
 }
 
 ```
-
+2. 2.在BOTP目标单据的实体（entity）上加上扩展属性“billFormulaClass”，属性值设为第1步创建的类的全名（含包名）。
