@@ -150,4 +150,4 @@ public class CustomBTPFunctionDemo implements IFormulaFunctions
 }
 
 ```
-2. 在BOTP目标单据的实体（entity）上加上扩展属性“billFormulaClass”，属性值设为第1步创建的类的全名（含包名）。
+2. 在BOTP目标单据的实体（entity）上加上扩展属性“billFormulaClass”，属性值设为第1步创建的类的全名（含包名）。此`扩展属性`要在`表头实体`的`基础信息`页签中添加，表体实体是不存在`billFormulaClass`这个扩展属性的
