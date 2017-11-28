@@ -55,8 +55,8 @@ public class CustomBTPFunctionDemo implements IFormulaFunctions
         // FuncInfo()的第一个参数是公式名，
         // 第二个参数是公式所在的分类（可随便取名），
         // 第三个参数是公式的描述信息（在BOTP公式平台显示）
-        funcInfos.add(new FuncInfo("helloLiuXun", "HelloWorld", "Wish the 
-Telecom project would complete soon.")); 
+        funcInfos.add(new FuncInfo("helloLiuXun", "HelloWorld",
+            "Wish the Telecom project would complete soon.")); 
     }    
     /**
      * 运行时BOTP公式平台加载自定义公式时，就是从该返回值里取公式的名称的
