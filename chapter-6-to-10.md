@@ -3,7 +3,7 @@
 &emsp;&emsp;`IObjectPK`是一个表示实体对象id的对象，在日常开发工作中，经常需要通过它来获取实体对象。以下是通过`IObjectPK`获取实体对象代码的模版：
 
 ```Java
-// ctx 是后台的 Context 对象
+// 此处在后台调用上下文对象 ctx
 // SysContext ctx = SysContext.getSysContext();
 IXxxInfo iXxxInfo = XxxFactory.getLocalInstance(ctx);
 XxxInfo info = iXxxInfo.getXxxInfo(pk);
