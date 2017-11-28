@@ -52,7 +52,9 @@ public class CustomBTPFunctionDemo implements IFormulaFunctions
     {
         // 加载类时定义自定义公式
         funcInfos = new Vector();
-        // FuncInfo()的第一个参数是公式名，第二个参数是公式所在的分类（可随便取名），第三个参数是公式的描述信息（在BOTP公式平台显示）
+        // FuncInfo()的第一个参数是公式名，
+        // 第二个参数是公式所在的分类（可随便取名），
+        // 第三个参数是公式的描述信息（在BOTP公式平台显示）
         funcInfos.add(new FuncInfo("helloLiuXun", "HelloWorld", "Wish the 
 Telecom project would complete soon.")); 
     }    
