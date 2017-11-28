@@ -24,7 +24,7 @@ OtherBillentryInfo obi = OtherBillentryFactory
 ```
 # 8.BOTP自定义公式解决方案
 
-__注意：只适用于EASBOS530或以上版本__
+_注意：只适用于EASBOS530或以上版本_
 
 ## &emsp;业务场景
 
